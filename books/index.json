@@ -1,0 +1,140 @@
+{
+ "books": [
+  {
+   "id": "carol",
+   "title": "A Christmas Carol",
+   "author": "Charles Dickens",
+   "year": 1843,
+   "words": 28435,
+   "chapters": 5,
+   "blurb": "A miser is visited by three spirits on Christmas Eve. Dickens’s short, warm ghost story, just right for December."
+  },
+  {
+   "id": "alice",
+   "title": "Alice’s Adventures in Wonderland",
+   "author": "Lewis Carroll",
+   "year": 1865,
+   "words": 26379,
+   "chapters": 12,
+   "blurb": "Alice follows a hurrying White Rabbit down a hole, into a world of mad tea parties, talking caterpillars and a very cross Queen."
+  },
+  {
+   "id": "pride",
+   "title": "Pride and Prejudice",
+   "author": "Jane Austen",
+   "year": 1813,
+   "words": 121693,
+   "chapters": 61,
+   "blurb": "Elizabeth Bennet and Mr Darcy badly misjudge each other in Austen’s sharp, funny novel of manners, money and marriage."
+  },
+  {
+   "id": "sherlock",
+   "title": "The Adventures of Sherlock Holmes",
+   "author": "Arthur Conan Doyle",
+   "year": 1892,
+   "words": 104408,
+   "chapters": 12,
+   "blurb": "Twelve cases for the great detective and Dr Watson, from a royal scandal in Bohemia to the deadly speckled band."
+  },
+  {
+   "id": "gatsby",
+   "title": "The Great Gatsby",
+   "author": "F. Scott Fitzgerald",
+   "year": 1925,
+   "words": 48136,
+   "chapters": 9,
+   "blurb": "Nick Carraway watches his mysterious neighbour chase a dream across the bay, over one glittering summer on Long Island."
+  },
+  {
+   "id": "meditations",
+   "title": "Meditations",
+   "author": "Marcus Aurelius",
+   "year": 1634,
+   "words": 56931,
+   "chapters": 12,
+   "blurb": "The private notebooks of a Roman emperor on calm, duty, and what really matters. In Meric Casaubon’s 1634 translation.",
+   "trans": "Meric Casaubon"
+  },
+  {
+   "id": "frankenstein",
+   "title": "Frankenstein",
+   "author": "Mary Shelley",
+   "year": 1818,
+   "words": 74975,
+   "chapters": 28,
+   "blurb": "A young scientist builds a living creature, then flees from what he has made. Often called the first science-fiction novel."
+  },
+  {
+   "id": "timemachine",
+   "title": "The Time Machine",
+   "author": "H. G. Wells",
+   "year": 1895,
+   "words": 32393,
+   "chapters": 17,
+   "blurb": "A Victorian inventor travels to the year 802,701 and finds humanity split in two. Wells’s short and gripping classic."
+  },
+  {
+   "id": "oz",
+   "title": "The Wonderful Wizard of Oz",
+   "author": "L. Frank Baum",
+   "year": 1900,
+   "words": 39461,
+   "chapters": 25,
+   "blurb": "A cyclone carries Dorothy and Toto to a magical land, and down the yellow brick road to the Emerald City."
+  },
+  {
+   "id": "treasure",
+   "title": "Treasure Island",
+   "author": "Robert Louis Stevenson",
+   "year": 1883,
+   "words": 67908,
+   "chapters": 40,
+   "blurb": "Young Jim Hawkins, an old sea chest, a treasure map, and the unforgettable Long John Silver. The pirate story all others follow."
+  },
+  {
+   "id": "garden",
+   "title": "The Secret Garden",
+   "author": "Frances Hodgson Burnett",
+   "year": 1911,
+   "words": 80465,
+   "chapters": 27,
+   "blurb": "A lonely, contrary girl finds a locked garden on a Yorkshire estate, and brings it, and herself, back to life."
+  },
+  {
+   "id": "anne",
+   "title": "Anne of Green Gables",
+   "author": "L. M. Montgomery",
+   "year": 1908,
+   "words": 102225,
+   "chapters": 38,
+   "blurb": "A talkative, imaginative orphan arrives at a Prince Edward Island farm by mistake, and wins everyone over."
+  },
+  {
+   "id": "wild",
+   "title": "The Call of the Wild",
+   "author": "Jack London",
+   "year": 1903,
+   "words": 31765,
+   "chapters": 7,
+   "blurb": "Buck, a pampered family dog, is stolen and sold into the Yukon gold rush, where he must learn to survive."
+  },
+  {
+   "id": "jekyll",
+   "title": "Strange Case of Dr Jekyll and Mr Hyde",
+   "author": "Robert Louis Stevenson",
+   "year": 1886,
+   "words": 25574,
+   "chapters": 10,
+   "blurb": "A London lawyer looks into the strange hold a violent stranger has over his respected friend, Dr Jekyll."
+  },
+  {
+   "id": "dorian",
+   "title": "The Picture of Dorian Gray",
+   "author": "Oscar Wilde",
+   "year": 1890,
+   "words": 78926,
+   "chapters": 21,
+   "blurb": "A beautiful young man stays young while his portrait ages with every sin. Wilde’s only novel."
+  }
+ ]
+}
