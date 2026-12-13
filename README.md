@@ -1,8 +1,12 @@
 # Lyrebird
 
 Listen to anything, on your iPhone. Lyrebird reads your books, PDFs, articles, documents and scanned pages aloud with
-your iPhone's own voices (Settings › Accessibility › Spoken Content), and highlights each sentence and word as it is
-spoken. No AI voices, no accounts and no uploads: everything stays on the phone and works offline.
+the voices built into your iPhone, and highlights each sentence and word as it is spoken. No AI voices, no accounts
+and no uploads: everything stays on the phone and works offline.
+
+Safari only lets websites and Home Screen web apps use the voices built into iOS. Voices downloaded in Settings ›
+Accessibility › Spoken Content (Enhanced and Premium) and Siri's voices aren't available to web apps, so they can't
+appear in Lyrebird.
 
 - Add PDFs, EPUB books, Word (.docx), OpenDocument (.odt), RTF, text, Markdown and web pages; paste or dictate text;
   read Wikipedia links; scan pages and screenshots with the camera (text recognition runs on the phone)

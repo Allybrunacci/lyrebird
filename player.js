@@ -4,6 +4,20 @@
 
 /* ---------- documents, ready to listen to ---------- */
 const MODELS = new Map();
+// Quick guides saved by Lyrebird 1.0.0 told you to download Premium voices, which web apps can't use. That sentence
+// is swapped for a true one with the same number of words, so your place and notes in the guide don't move.
+const GUIDE_FIX = ['For the most natural sound, download a Premium or Enhanced voice in your iPhone’s Settings, under Accessibility, Spoken Content, Voices.',
+  'Tap it to choose from the voices built into iOS. Apple doesn’t let web apps use downloaded voices or Siri’s.'];
+function fixGuide(clean, M) {
+  const k = clean.paras.findIndex(p => p.includes(GUIDE_FIX[0]));
+  if (k < 0) return M;
+  const fixed = Object.assign({}, clean, { paras: clean.paras.slice() });
+  fixed.paras[k] = fixed.paras[k].replace(GUIDE_FIX[0], GUIDE_FIX[1]);
+  const M2 = modelFor(fixed, M.src);
+  if (M2.n !== M.n) return M;
+  dbPut('docs', fixed).catch(() => { /* storage full: it's tried again next time */ });
+  return M2;
+}
 async function loadModel(id) {
   if (MODELS.has(id)) { const M = MODELS.get(id); MODELS.delete(id); MODELS.set(id, M); return M; }
   let raw = null;
@@ -11,7 +25,8 @@ async function loadModel(id) {
   const clean = raw && cleanDoc(raw);
   if (!clean) return null;
   const it = itemById(id);
-  const M = modelFor(clean, it ? it.src : '');
+  let M = modelFor(clean, it ? it.src : '');
+  if (it && it.src === 'sample') M = fixGuide(clean, M);
   if (!M.lang && it) M.lang = it.lang;
   MODELS.set(id, M);
   while (MODELS.size > 3) MODELS.delete(MODELS.keys().next().value);

@@ -1,7 +1,7 @@
 /* Lyrebird — core: helpers, saved state, the document store, router, sheets, toasts, screen wake lock */
 'use strict';
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.0.1';
 const STORE_KEY = 'lyrebird:v1';
 
 /* ---------- small helpers ---------- */

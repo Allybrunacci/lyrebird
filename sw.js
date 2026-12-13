@@ -1,7 +1,7 @@
 /* Lyrebird — offline support. The app itself is network first, so updates show straight away, with the cache as the
    fallback. Big files that never change (pdf.js, the scanner, fonts, classics) are kept in their own cache and served
    from it. Only touches its own caches and folder, so other apps on the same site are unaffected. */
-const CACHE = 'lyrebird-v1';
+const CACHE = 'lyrebird-v2';
 const ASSETS = 'lyrebird-assets-v1';
 const SHELL = [
   './', './index.html', './app.css', './core.js', './art.js', './text.js', './voice.js', './importers.js', './ocr.js', './player.js', './tools.js',

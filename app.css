@@ -173,6 +173,16 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .note-card.warn { background: var(--gold-l); } .note-card.warn > .ico { color: var(--gold-d); }
 .note-card p + p, .note-card b + p { margin-top: 4px; }
 .note-card .btn { margin-top: 8px; }
+details.note-card { display: block; padding: 0 14px; }
+details.note-card > summary { display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 4px 0; cursor: pointer; list-style: none; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+details.note-card > summary::-webkit-details-marker { display: none; }
+details.note-card > summary > .ico:first-child { color: var(--accent); }
+details.note-card > summary > b { flex: 1; font-weight: 600; }
+details.note-card > summary > .ico.sm { margin: 0; color: var(--ink-3); transition: transform .2s; }
+details.note-card[open] > summary > .ico.sm { transform: rotate(180deg); }
+details.note-card > p { margin: 0 0 0 34px; }
+details.note-card > p + p { margin-top: 6px; }
+details.note-card > p:last-child { padding-bottom: 12px; }
 .steps { padding-left: 22px; margin: 10px 0; } .steps li { margin: 7px 0; } .steps.compact li { margin: 4px 0; font-size: 14.5px; }
 .loadbar { height: 8px; border-radius: 9px; background: var(--bg2); overflow: hidden; margin: 14px 0 8px; }
 .loadbar i { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .2s; }

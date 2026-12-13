@@ -2,6 +2,11 @@
 'use strict';
 
 /* ---------- choosing a voice ---------- */
+// Safari only gives websites and Home Screen web apps the voices built into iOS. Voices downloaded in Settings
+// (Enhanced, Premium) and Siri's voices never reach a web app, so this explains why they're missing.
+const WHY_VOICES = app => `<details class="note-card why-voices"><summary>${icon('info')}<b>Where are the voices I downloaded?</b>${icon('chev-d', 'sm')}</summary>
+  <p>Apple only lets websites and web apps like ${app} use the voices built into iOS. Voices you download in Settings (Enhanced and Premium) and Siri’s voices won’t appear here, even after they’ve downloaded. ${app} starts with the built-in voice for your accent, and you can pick any other below.</p>
+  <p class="hint">To hear a downloaded voice instead, turn on <b>Speak Screen</b> in Settings › Accessibility › Spoken Content, then swipe down from the top of the screen with two fingers. Your iPhone reads what’s on screen in that voice, without ${app}’s player.</p></details>`;
 let VOICE_SHEET = null;
 function onVoicesChanged() {
   if (VOICE_SHEET && !VOICE_SHEET.closed) VOICE_SHEET.redraw();
@@ -27,19 +32,16 @@ function openVoices() {
     const favs = S.prefs.favVoices.map(findVoice).filter(Boolean);
     const groups = [];
     for (const v of all) { const g = groups[groups.length - 1]; if (!g || g.lang !== v.lang) groups.push({ lang: v.lang, items: [v] }); else g.items.push(v); }
-    const hasGood = all.some(v => v.q === 'premium' || v.q === 'enhanced');
     let body = '';
     if (docOther) {
       const forDoc = voicesList({ lang: docLang, all: true });
-      body += `<p class="label">For this text (${esc(langLabel(docLang))})</p>${forDoc.length ? `<ul class="voices" role="radiogroup">${forDoc.map(v => row(v, true)).join('')}</ul>` : `<p class="muted pad">There’s no ${esc(langLabel(docLang))} voice on this phone yet, so ${esc(main.name)} reads it. Download one in Settings › Accessibility › Spoken Content › Voices.</p>`}`;
+      body += `<p class="label">For this text (${esc(langLabel(docLang))})</p>${forDoc.length ? `<ul class="voices" role="radiogroup">${forDoc.map(v => row(v, true)).join('')}</ul>` : `<p class="muted pad">Your iPhone has no built-in ${esc(langLabel(docLang))} voice that web apps can use, so ${esc(main.name)} reads it.</p>`}`;
     }
     if (favs.length) body += `<p class="label">${icon('star-on', 'xs')}Favourites</p><ul class="voices" role="radiogroup">${favs.map(v => row(v, true)).join('')}</ul>`;
     body += groups.map(g => `<p class="label">${esc(langLabel(g.lang))}</p><ul class="voices" role="radiogroup" aria-label="${esc(langLabel(g.lang))}">${g.items.map(v => row(v, false)).join('')}</ul>`).join('');
-    return `${sheetHead('Voice', 'Your iPhone’s own voices. They’re on the phone and work offline.')}
+    return `${sheetHead('Voice', 'The voices built into your iPhone. They work offline.')}
       ${!SYN ? `<div class="note-card warn">${icon('alert')}<div><p>This browser can’t read aloud. On your iPhone, open Lyrebird in Safari or from your Home Screen.</p></div></div>` : ''}
-      <div class="note-card${hasGood ? '' : ' warn'}">${icon('download')}<div><b>${hasGood ? 'Want more voices?' : 'Get a more natural voice (free)'}</b>
-        <p>Open <b>Settings</b> › <b>Accessibility</b> › <b>Spoken Content</b> › <b>Voices</b>. Pick a language and voice, and download its <b>Premium</b> or <b>Enhanced</b> version. Then come back and choose it here.</p>
-        <p class="hint">Siri’s voices can’t be used by apps or websites, so they don’t show here.</p></div></div>
+      ${SYN ? WHY_VOICES('Lyrebird') : ''}
       ${SYN && !all.length && !docOther ? '<p class="muted pad">No voices found yet. They can take a moment to appear: close this and open it again.</p>' : ''}
       ${body}
       ${switchRow('matchLang', 'Match the text’s language', 'A French text is read by a French voice, if you have one', S.prefs.matchLang)}
@@ -257,7 +259,7 @@ const GUIDE = [
   ['p', 'Lyrebird reads to you. Anything you can see as text, from a library book to a long email, it can read aloud in your iPhone’s own voice, and the words light up as they’re spoken. The sentence being read is shaded, and the word being said is marked in colour.'],
   ['p', 'Tap play at the bottom to start, and tap it again to pause. The arrows on either side jump back or ahead ten seconds. If you miss something, tap any word on the page and Lyrebird carries on from there.'],
   ['h', 'Speed and voices'],
-  ['p', 'The number on the right is your speed. At one times, a voice reads at its natural pace. Many people can follow comfortably at one and a half to two times after a few days, and Lyrebird can speed up a little at a time as you listen. The circle on the left is your voice. For the most natural sound, download a Premium or Enhanced voice in your iPhone’s Settings, under Accessibility, Spoken Content, Voices.'],
+  ['p', 'The number on the right is your speed. At one times, a voice reads at its natural pace. Many people can follow comfortably at one and a half to two times after a few days, and Lyrebird can speed up a little at a time as you listen. The circle on the left is your voice. Tap it to choose from the voices built into iOS. Apple doesn’t let web apps use downloaded voices or Siri’s.'],
   ['h', 'Adding things to listen to'],
   ['p', 'Scan pages with the camera, import PDFs, books and Word documents, paste an article, or open a free classic. Everything stays on your phone, and nothing you add is sent anywhere.'],
   ['h', 'Notes, bookmarks and key points'],
@@ -289,7 +291,7 @@ function startOnboarding() {
     `<h1>Your voice</h1><p class="lead">Lyrebird uses the voices on your iPhone. No AI voices, no internet needed.</p>
      ${v() ? `<div class="ob-voice">${voiceAvatar(v())}<div><b>${esc(v().name)}</b><small>${esc(langLabel(v().lang))} · ${QUALITY[v().q].label}</small></div><button type="button" class="btn primary small" data-ob="hear">${icon('play')}Hear it</button></div>` : `<p class="muted">${SYN ? 'Looking for voices…' : 'This browser can’t read aloud. Open Lyrebird in Safari on your iPhone.'}</p>`}
      <button type="button" class="btn outline wide" data-ob="voices">${icon('voice')}Choose another voice</button>
-     <div class="note-card">${icon('download')}<div><p>For the most natural sound, download a <b>Premium</b> or <b>Enhanced</b> voice: Settings › Accessibility › Spoken Content › Voices.</p></div></div>`,
+     <div class="note-card">${icon('info')}<div><p>Lyrebird uses the voices built into iOS. Apple doesn’t let web apps use voices you download in Settings, or Siri’s.</p></div></div>`,
     `<h1>Your speed</h1><p class="lead">Start comfortable. You can change it any time, and most people speed up within a few days.</p>
      <div class="chips wrap center big">${speeds.map(x => `<button type="button" class="chip${Math.abs(S.prefs.speed - x) < 0.05 ? ' on' : ''}" data-ob="speed" data-x="${x}">${fmtX(x)}</button>`).join('')}</div>
      <button type="button" class="btn outline wide" data-ob="hearspeed">${icon('play')}Hear this speed</button>`,
