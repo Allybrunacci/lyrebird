@@ -596,10 +596,9 @@ VIEWS.listen = {
       if (!M) { box.innerHTML = '<p class="muted">Couldn’t open this text: it isn’t on this phone any more. Remove it from your library and add it again.</p>'; return; }
       plSetDoc(id, M);
       if (at !== undefined && at !== '' && isFinite(+at)) {
-        // From a note or bookmark: if this text is already playing, the voice moves there too. The spot is used once
-        // and taken out of the address, so going Back to this screen later doesn't jump there again.
-        if (PL.playing) plJump(+at, undefined, true);
-        else { PL.i = clamp(+at, 0, M.n - 1); PL.it.pos = PL.i; }
+        // From a note or bookmark: go there (the voice too, if this text is playing; it also ends "key points only").
+        // The spot is used once and taken out of the address, so going Back to this screen doesn't jump there again.
+        plJump(+at, undefined, true);
         try { history.replaceState(null, '', `#/listen/${encodeURIComponent(id)}`); } catch (e) { /* not allowed here */ }
       }
       it.opened = Date.now();
