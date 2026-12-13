@@ -1,0 +1,16 @@
+{
+  "name": "Lyrebird",
+  "short_name": "Lyrebird",
+  "description": "Listen to anything: your iPhone's own voices read your books, PDFs, articles and scanned pages aloud.",
+  "start_url": "./#/library",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ECEDE8",
+  "theme_color": "#ECEDE8",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
